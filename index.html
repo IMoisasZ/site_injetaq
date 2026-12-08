@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injetaq – Ferramentas de Precisão para Estamparia e Injeção de Termoplásticos</title>
+<meta name="description" content="Ferramentas para estamparia, injeção de termoplásticos, modelos de isopor para fundição, engenharia, usinagem e controle dimensional em Diadema/SP.">
+<link rel="alternate" hreflang="pt-BR" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #ffffff;
+  --bg-soft:   #f4f7fb;
+  --bg-tint:   #e9f0f8;
+  --ink:       #14284b;
+  --text:      #3d4a5f;
+  --text-dim:  #5b6779;
+  --accent:    #e8a020;
+  --accent-lt: #f3b84a;
+  --accent-dk: #b36b00;
+  --line:      rgba(20,40,75,.10);
+  --shadow:    0 6px 24px rgba(20,40,75,.08);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* ════════════════ NAV ════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 70px; padding: 0 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .3s;
+}
+.nav-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.nav-logo img { height: 36px; object-fit: contain; }
+.nav-logo-text { font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: .06em; color: var(--ink); }
+.nav-logo-text span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: .82rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--text-dim); text-decoration: none; transition: color .2s; position: relative; padding-bottom: 2px;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta { background: var(--accent) !important; color: var(--ink) !important; padding: .4rem 1.1rem; border-radius: 3px; }
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--accent-lt) !important; }
+
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); transition: all .3s; }
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ════════════════ HERO ════════════════ */
+#hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 120px 5vw 80px; overflow: hidden; }
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(100deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.85) 45%, rgba(244,247,251,.55) 100%),
+    url('https://www.injetaq.com.br/Images/OGrupoTaq_01.jpg') center/cover no-repeat;
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: .05;
+  background-image:
+    linear-gradient(var(--ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+.hero-rule { position: absolute; left: 2vw; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, transparent, var(--accent) 25%, var(--accent) 75%, transparent); opacity: .8; }
+
+.hero-content { position: relative; max-width: 680px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: 1.3rem; }
+.hero-eyebrow::before { content: ''; width: 26px; height: 2px; background: var(--accent); }
+
+h1.hero-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2.8rem, 6.5vw, 5.2rem); font-weight: 800; line-height: 1; text-transform: uppercase; color: var(--ink); margin-bottom: 1.4rem; letter-spacing: -.01em; }
+h1.hero-title em { color: var(--accent); font-style: normal; }
+
+.hero-sub { font-size: 1.05rem; font-weight: 400; line-height: 1.75; color: var(--text); max-width: 520px; margin-bottom: 2.2rem; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary { background: var(--accent); color: var(--ink); padding: .8rem 2rem; border-radius: 3px; font-weight: 700; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--accent); transition: all .2s; display: inline-block; box-shadow: 0 4px 14px rgba(232,160,32,.3); }
+.btn-primary:hover { background: var(--accent-lt); border-color: var(--accent-lt); }
+.btn-outline { background: transparent; color: var(--ink); padding: .8rem 2rem; border-radius: 3px; font-weight: 600; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border: 2px solid rgba(20,40,75,.28); transition: all .2s; display: inline-block; }
+.btn-outline:hover { border-color: var(--ink); background: rgba(20,40,75,.04); }
+
+.hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 3.5rem; padding-top: 2.2rem; border-top: 1px solid var(--line); }
+.stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent-dk); line-height: 1; }
+.stat-label { font-size: .75rem; color: var(--text-dim); margin-top: .25rem; letter-spacing: .07em; text-transform: uppercase; }
+
+/* ════════════════ SHARED ════════════════ */
+section { padding: 90px 5vw; }
+.inner { max-width: 1200px; margin: 0 auto; }
+
+.eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: .7rem; display: flex; align-items: center; gap: .55rem; }
+.eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--accent); }
+
+h2.sec-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1.05; margin-bottom: 1.2rem; }
+.sec-body { font-size: .98rem; font-weight: 400; line-height: 1.8; color: var(--text-dim); max-width: 620px; }
+
+.link-doc { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1rem; font-size: .85rem; font-weight: 700; color: var(--accent-dk); text-decoration: none; letter-spacing: .04em; transition: gap .2s; }
+.link-doc::after { content: '→'; }
+.link-doc:hover { gap: .7rem; color: var(--ink); }
+
+/* ════════════════ SOBRE ════════════════ */
+#sobre { background: var(--bg-soft); }
+.sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+
+.sobre-img-wrap { position: relative; }
+.sobre-img-wrap img { width: 100%; border-radius: 6px; display: block; box-shadow: var(--shadow); }
+.sobre-img-wrap::after { content: ''; position: absolute; bottom: -14px; right: -14px; width: 60%; height: 60%; border: 2px solid rgba(232,160,32,.5); border-radius: 6px; z-index: -1; }
+.badge-iso { position: absolute; bottom: -18px; left: 24px; background: var(--accent); color: var(--ink); padding: .7rem 1.1rem; border-radius: 3px; font-family: 'Barlow Condensed', sans-serif; font-size: .95rem; font-weight: 800; text-transform: uppercase; line-height: 1.25; box-shadow: 0 6px 20px rgba(232,160,32,.4); }
+
+.check-list { list-style: none; margin-top: 1.4rem; display: flex; flex-direction: column; gap: .75rem; }
+.check-list li { display: flex; align-items: flex-start; gap: .75rem; font-size: .93rem; color: var(--text); line-height: 1.5; }
+.check-list li::before { content: '▸'; color: var(--accent-dk); flex-shrink: 0; margin-top: .08em; }
+
+.politica-box { margin-top: 1.8rem; padding: 1.2rem 1.6rem; border-left: 3px solid var(--accent); background: #fff; border-radius: 0 6px 6px 0; font-style: italic; font-size: .98rem; color: var(--ink); font-weight: 500; box-shadow: var(--shadow); }
+.doc-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: .6rem; }
+
+/* ════════════════ GALERIA ════════════════ */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 3rem; }
+.gallery-item { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 4/3; box-shadow: var(--shadow); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: .6rem .8rem; font-size: .75rem; color: #fff; font-weight: 500; background: linear-gradient(transparent, rgba(20,40,75,.75)); opacity: 0; transition: opacity .3s; }
+.gallery-item:hover .gallery-caption { opacity: 1; }
+.gallery-item.span2 { grid-column: span 2; }
+
+/* ════════════════ SERVIÇOS ════════════════ */
+#servicos { background: var(--bg); }
+
+.servicos-tabs { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 2.5rem; border-bottom: 2px solid var(--line); }
+.tab-btn { background: none; border: none; cursor: pointer; padding: .85rem 1.5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); transition: all .2s; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--accent-dk); border-bottom-color: var(--accent); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+.panel-info h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 800; text-transform: uppercase; color: var(--ink); margin-bottom: .8rem; }
+.panel-info .area-badge { display: inline-block; background: rgba(232,160,32,.14); border: 1px solid rgba(232,160,32,.45); color: var(--accent-dk); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 2px; margin-bottom: 1rem; }
+.panel-info p { font-size: .93rem; color: var(--text); line-height: 1.78; margin-bottom: 1.2rem; }
+
+.panel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.2rem; }
+.panel-col h4 { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: .7rem; }
+.item-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+.item-list li { font-size: .85rem; color: var(--text); padding-left: 1rem; position: relative; line-height: 1.4; }
+.item-list li::before { content: '–'; position: absolute; left: 0; color: var(--accent-dk); }
+
+.panel-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.panel-imgs img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; }
+.panel-imgs img:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(20,40,75,.16); }
+.panel-imgs img.tall { aspect-ratio: 3/4; grid-row: span 2; }
+.panel-imgs img.wide { grid-column: span 2; aspect-ratio: 16/7; }
+
+.sw-strip { margin-top: 2.5rem; padding: 1.6rem 2rem; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.sw-strip-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-dk); flex-basis: 100%; }
+.sw-tag { font-family: 'Barlow Condensed', sans-serif; font-size: .92rem; font-weight: 600; color: var(--ink); padding: .25rem .8rem; border-radius: 2px; background: #fff; border: 1px solid var(--line); }
+
+/* ════════════════ CLIENTES ════════════════ */
+#clientes { background: var(--bg-soft); }
+.logos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 2.8rem; box-shadow: var(--shadow); }
+.logo-cell { background: #fff; display: flex; align-items: center; justify-content: center; padding: 1.6rem 1rem; aspect-ratio: 2/1; transition: background .2s; }
+.logo-cell:hover { background: #fffaf0; }
+.logo-cell img { max-width: 100px; max-height: 42px; object-fit: contain; filter: grayscale(1); opacity: .6; transition: all .25s; }
+.logo-cell:hover img { filter: none; opacity: 1; }
+
+/* ════════════════ COMPLIANCE ════════════════ */
+#compliance { background: var(--bg); }
+.comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.comp-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 2.2rem; position: relative; overflow: hidden; transition: all .25s; }
+.comp-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.comp-card:hover { background: #fff; border-color: rgba(232,160,32,.45); box-shadow: var(--shadow); }
+.comp-card:hover::before { transform: scaleX(1); }
+.comp-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: var(--ink); margin-bottom: .9rem; display: flex; align-items: center; gap: .6rem; }
+.comp-card p { font-size: .88rem; color: var(--text); line-height: 1.76; }
+
+/* ════════════════ CONTATO ════════════════ */
+#contato { background: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-soft) 100%); position: relative; overflow: hidden; }
+#contato::before { content: ''; position: absolute; right: -15%; top: -20%; width: 55vw; height: 55vw; border-radius: 50%; background: radial-gradient(circle, rgba(232,160,32,.12) 0%, transparent 70%); }
+.contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; position: relative; }
+
+.contato-data { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 2rem; }
+.c-item { display: flex; gap: .9rem; align-items: flex-start; }
+.c-icon { width: 40px; height: 40px; border-radius: 4px; flex-shrink: 0; background: #fff; border: 1px solid rgba(232,160,32,.4); display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: var(--shadow); }
+.c-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: .3rem; }
+.c-val { font-size: .93rem; color: var(--text); line-height: 1.5; }
+.c-val a { color: var(--text); text-decoration: none; transition: color .2s; }
+.c-val a:hover { color: var(--accent-dk); }
+
+.doc-btns { display: flex; flex-direction: column; gap: .75rem; margin-top: 3rem; }
+.doc-btn { display: flex; align-items: center; justify-content: space-between; padding: .95rem 1.3rem; background: #fff; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--ink); font-size: .88rem; font-weight: 500; transition: all .2s; }
+.doc-btn:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateX(3px); }
+.doc-btn .arr { color: var(--accent-dk); font-weight: 700; }
+
+/* ════════════════ FOOTER ════════════════ */
+footer { background: #fff; padding: 2.2rem 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--line); }
+.footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+.footer-logo span { color: var(--accent); }
+footer p { font-size: .78rem; color: var(--text-dim); }
+.back-top { width: 38px; height: 38px; border-radius: 4px; background: rgba(232,160,32,.14); border: 1px solid rgba(232,160,32,.4); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--accent-dk); font-size: .95rem; transition: background .2s; }
+.back-top:hover { background: rgba(232,160,32,.3); }
+
+/* ════════════════ REVEAL ════════════════ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ════════════════ RESPONSIVE ════════════════ */
+@media (max-width: 900px) {
+  .sobre-grid, .tab-panel.active, .contato-grid, .comp-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(255,255,255,.98); padding: 1.5rem 5vw 2rem; gap: 1.2rem; border-bottom: 1px solid var(--line); }
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: flex; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery-item.span2 { grid-column: span 1; }
+  .sobre-img-wrap::after { display: none; }
+  .badge-iso { position: static; display: inline-block; margin-top: 1rem; }
+  .hero-stats { gap: 1.4rem; }
+  .hero-bg { background: linear-gradient(rgba(255,255,255,.92), rgba(244,247,251,.9)), url('https://www.injetaq.com.br/Images/OGrupoTaq_01.jpg') center/cover no-repeat; }
+}
+@media (max-width: 600px) {
+  .panel-cols { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; }
+  .logos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.nav-right{display:flex;align-items:center;gap:.9rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lang a{padding:.3rem .65rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--text-dim);text-decoration:none}
+.lang a.on{background:var(--accent);color:var(--ink)}
+.lang a:not(.on):hover{background:var(--bg-soft);color:var(--ink)}
+.hero-content{padding-left:1.2rem}
+@media(max-width:600px){.hero-rule{left:8px}#hero{padding-left:30px}.hero-content{padding-left:0}}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+<a class="nav-logo" href="#hero"><span class="nav-logo-text">INJETAQ<span>.</span></span></a>
+<ul class="nav-links" id="nav-links"><li><a href="#sobre">A Empresa</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#contato" class="nav-cta">Contato</a></li></ul>
+<div class="nav-right"><div class="lang" aria-label="Language / Idioma"><a class="on">PT</a><a href="en.html" hreflang="en" lang="en">EN</a></div>
+<button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button></div>
+</nav>
+<section id="hero"><div class="hero-bg"></div><div class="hero-grid"></div><div class="hero-rule"></div>
+<div class="hero-content"><div class="hero-eyebrow">Diadema – SP · ISO 9001:2015</div>
+<h1 class="hero-title">Ferramentas de <em>precisão</em><br>para estamparia<br>e injeção</h1><p class="hero-sub">Ferramentas para estamparia, injeção de termoplásticos, modelos de isopor para fundição, engenharia, usinagem e controle dimensional, do projeto à peça final.</p>
+<div class="hero-btns"><a href="#servicos" class="btn-primary">Nossos Serviços</a><a href="https://www.injetaq.com.br/documents/perfil_injetaq_portugues.pdf" class="btn-outline" target="_blank" rel="noopener">Baixar Perfil</a></div>
+<div class="hero-stats"><div class="stat"><div class="stat-num">17.000</div><div class="stat-label">m² de terreno</div></div><div class="stat"><div class="stat-num">8.000</div><div class="stat-label">m² construídos</div></div><div class="stat"><div class="stat-num">6</div><div class="stat-label">Áreas de atuação</div></div><div class="stat"><div class="stat-num">16+</div><div class="stat-label">Clientes de destaque</div></div></div></div></section>
+<section id="sobre"><div class="inner"><div class="sobre-grid">
+<div class="sobre-img-wrap reveal"><img src="https://www.injetaq.com.br/Images/OGrupoTaq_01.jpg" alt="Injetaq – Diadema/SP"><div class="badge-iso">NBR ISO<br>9001:2015<br>✓ Certificada</div></div>
+<div class="reveal"><div class="eyebrow">A Empresa</div><h2 class="sec-title">A Injetaq</h2>
+<p class="sec-body">A Injetaq é especialista em ferramentas de precisão para estamparia e em injeção de termoplásticos. Também produz modelos de isopor para fundição e oferece engenharia, usinagem e controle dimensional.</p><p class="sec-body" style="margin-top:.9rem">Com sede própria de 8.000 m² construídos em terreno de 17.000 m², em Diadema/SP, atende as indústrias automobilística, de autopeças, de eletrodomésticos e de brinquedos, com equipamentos e equipe altamente especializados.</p>
+<ul class="check-list"><li>Ferramentas de estamparia: repuxo, corte, flangeamento e puncionamento</li><li>Moldes e injeção de peças em termoplásticos</li><li>Modelos de isopor para fundição</li><li>Engenharia, simulação e programação de usinagem</li><li>Controle dimensional com medição 3D</li></ul><div class="politica-box">“Satisfazer todas as expectativas de nossos clientes”</div>
+<div class="doc-links"><a href="https://www.injetaq.com.br/documents/perfil_injetaq_portugues.pdf" class="link-doc" target="_blank" rel="noopener">Perfil completo</a><a href="https://www.injetaq.com.br/documents/certificado_iso.pdf" class="link-doc" target="_blank" rel="noopener">Certificado ISO</a><a href="https://www.injetaq.com.br/documents/Politica%20Integrada%20(Anexo%2001)%20Rev.08.pdf" class="link-doc" target="_blank" rel="noopener">Política integrada</a></div></div>
+</div><div class="gallery reveal"><div class="gallery-item span2"><img src="https://www.injetaq.com.br/Images/ADestaq_00.jpg" alt="Prédio da administração e projeto – 1.400 m²" loading="lazy"><div class="gallery-caption">Prédio da administração e projeto – 1.400 m²</div></div><div class="gallery-item"><img src="https://www.injetaq.com.br/Images/ADestaq_01.jpg" alt="Administração" loading="lazy"><div class="gallery-caption">Administração</div></div><div class="gallery-item"><img src="https://www.injetaq.com.br/Images/ADestaq_03.jpg" alt="Projeto de ferramentas" loading="lazy"><div class="gallery-caption">Projeto de ferramentas</div></div></div></div></section>
+<section id="servicos"><div class="inner"><div class="reveal"><div class="eyebrow">Capacidades</div><h2 class="sec-title">Nossos Serviços</h2></div>
+<div class="servicos-tabs reveal"><button class="tab-btn active" data-tab="t1">Estamparia</button><button class="tab-btn" data-tab="t2">Injeção</button><button class="tab-btn" data-tab="t3">Modelos de Isopor</button><button class="tab-btn" data-tab="t4">Engenharia</button><button class="tab-btn" data-tab="t5">Usinagem</button><button class="tab-btn" data-tab="t6">Controle Dimensional</button></div><div class="tab-panel active" id="t1"><div class="panel-info reveal"><h3>Ferramentas para Estamparia</h3><span class="area-badge">Ferramentaria · 4.000 m²</span><p>Fábrica de 4.000 m² com equipamentos e mão de obra especializada, que garantem ferramentas de estamparia entregues com qualidade e pontualidade.</p><div class="panel-cols"><div class="panel-col"><h4>Produtos</h4><ul class="item-list"><li>Ferramentas de repuxar, recortar, flangear e puncionar</li><li>Dispositivos de inspeção e montagem</li><li>Chapelões e peças experimentais em aço e plástico</li><li>Moldes para injeção de peças plásticas</li><li>Máquinas especiais</li></ul></div><div class="panel-col"><h4>Equipamentos</h4><ul class="item-list"><li>Prensas hidráulicas de 500 a 1.250 ton</li><li>Copiadoras Hartford, Zayer, Fadal e Leaderway</li><li>Mandrilhadora HBN-110 com mesa giratória</li></ul></div></div></div><div class="panel-imgs reveal"><img src="https://www.injetaq.com.br/Images/AInjetaq_FERRAMENTA_02.jpg" alt="Ferramentas para Estamparia" class="wide" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_FERRAMENTA_10.jpg" alt="Ferramentas para Estamparia" loading="lazy"><img src="https://www.injetaq.com.br/Images/Copiadora%20W635%20%E2%80%93%20HARTFORD.png" alt="Ferramentas para Estamparia" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_FERRAMENTA_11.jpg" alt="Ferramentas para Estamparia" loading="lazy"></div></div><div class="tab-panel" id="t2"><div class="panel-info reveal"><h3>Injeção de Termoplásticos</h3><span class="area-badge">Área fabril · 500 m²</span><p>Injeção de peças técnicas para as indústrias automobilística, de eletrodomésticos e de brinquedos, com capacidade para peças de até 350 gramas.</p><div class="panel-cols"><div class="panel-col"><h4>Produtos</h4><ul class="item-list"><li>Peças técnicas automotivas</li><li>Eletrodomésticos e brinquedos</li><li>Peças de até 350 gramas</li></ul></div><div class="panel-col"><h4>Injetoras</h4><ul class="item-list"><li>Eurostec (BOLE) 140/130 ton</li><li>Eurostec (BOLE) 100/320 ton</li><li>Eurostec (BOLE) 70/160 ton</li><li>Sinitron SYA 1300 DT</li></ul></div></div></div><div class="panel-imgs reveal"><img src="https://www.injetaq.com.br/Images/AInjetaq_INJECAO_01.jpg" alt="Injeção de Termoplásticos" class="wide" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_INJECAO_02.jpg" alt="Injeção de Termoplásticos" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_INJECAO_03B.jpg" alt="Injeção de Termoplásticos" loading="lazy"><img src="https://www.injetaq.com.br/Images/Maquina%20Eurostec140_130.jpg" alt="Injeção de Termoplásticos" loading="lazy"></div></div><div class="tab-panel" id="t3"><div class="panel-info reveal"><h3>Modelos de Isopor para Fundição</h3><span class="area-badge">Modelação · 1.000 m²</span><p>Modelos em isopor (styropor) e resina para fundição, ferramentas e dispositivos, atendendo as indústrias automobilística, de autopeças e demais segmentos.</p><div class="panel-cols"><div class="panel-col"><h4>Produtos</h4><ul class="item-list"><li>Modelos de isopor (styropor) para fundição</li><li>Modelos em resina para ferramentas e dispositivos</li></ul></div><div class="panel-col"><h4>Equipamentos</h4><ul class="item-list"><li>Copiadoras CNC de grande porte</li><li>Curso: X 2,50 m · Y 5,10 m · Z 1,10 m</li></ul></div></div></div><div class="panel-imgs reveal"><img src="https://www.injetaq.com.br/Images/AInjetaq_MODELACAO_01.jpg" alt="Modelos de Isopor para Fundição" class="wide" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_MODELACAO_04.jpg" alt="Modelos de Isopor para Fundição" loading="lazy"><img src="https://www.injetaq.com.br/Images/Maquina_Modelacao31.png" alt="Modelos de Isopor para Fundição" loading="lazy"></div></div><div class="tab-panel" id="t4"><div class="panel-info reveal"><h3>Engenharia e Desenvolvimento</h3><span class="area-badge">Administração · 1.400 m²</span><p>Projetos de produtos, ferramentas de corte, dobra e repuxo, moldes de injeção, dispositivos de montagem, de usinagem e de controle.</p><div class="panel-cols"><div class="panel-col"><h4>Serviços</h4><ul class="item-list"><li>Desenvolvimento de processos e plano de métodos</li><li>Simulação de repuxo e retorno elástico (spring back)</li><li>Projetos de ferramentas, moldes e máquinas especiais</li><li>Programas de usinagem</li></ul></div><div class="panel-col"><h4>Softwares</h4><ul class="item-list"><li>Catia V5 e Unigraphics</li><li>Autoform R7 e R8</li><li>WorkNC 2020 e NC Mach3</li><li>PartXplore</li></ul></div></div></div><div class="panel-imgs reveal"><img src="https://www.injetaq.com.br/Images/ADestaq_00.jpg" alt="Engenharia e Desenvolvimento" class="wide" loading="lazy"><img src="https://www.injetaq.com.br/Images/ADestaq_03.jpg" alt="Engenharia e Desenvolvimento" loading="lazy"><img src="https://www.injetaq.com.br/Images/ADestaq_06_MAQUINAS_ESPECIAIS.jpg" alt="Engenharia e Desenvolvimento" loading="lazy"><img src="https://www.injetaq.com.br/Images/maq_mod_011.png" alt="Engenharia e Desenvolvimento" loading="lazy"></div></div><div class="tab-panel" id="t5"><div class="panel-info reveal"><h3>Usinagem</h3><span class="area-badge">Centros CNC e convencionais</span><p>Usinagem de ferramentas, moldes, modelos e dispositivos, com programação CAM em WorkNC e um parque de copiadoras, mandrilhadora, tornos e fresas.</p><div class="panel-cols"><div class="panel-col"><h4>Recursos</h4><ul class="item-list"><li>Copiadoras Hartford W635, HSA323EA e PRO-2150</li><li>Copiadora Zayer KF 3000</li><li>Copiadoras Fadal 4020/4025 e Leaderway LX 3220</li><li>Mandrilhadora HBN-110 com mesa giratória</li><li>Tornos e fresas</li></ul></div><div class="panel-col"><h4>Programação</h4><ul class="item-list"><li>WorkNC 2020</li><li>NC Mach3</li></ul></div></div></div><div class="panel-imgs reveal"><img src="https://www.injetaq.com.br/Images/AInjetaq_FERRAMENTA_05.jpg" alt="Usinagem" class="wide" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_FERRAMENTA_13.jpg" alt="Usinagem" loading="lazy"><img src="https://www.injetaq.com.br/Images/maq_mandrilhadora_011.png" alt="Usinagem" loading="lazy"><img src="https://www.injetaq.com.br/Images/AInjetaq_FERRAMENTA_08.jpg" alt="Usinagem" loading="lazy"></div></div><div class="tab-panel" id="t6"><div class="panel-info reveal"><h3>Controle Dimensional</h3><span class="area-badge">Área fabril · 1.050 m²</span><p>Medição e controle dimensional de peças de todos os setores industriais, com equipamentos de alta tecnologia.</p><div class="panel-cols"><div class="panel-col"><h4>Controle</h4><ul class="item-list"><li>Medição 3D de peças industriais</li><li>Desempenos, micrômetros, paquímetros, traçadores e imicros</li></ul></div><div class="panel-col"><h4>Equipamentos</h4><ul class="item-list"><li>HEXAGON Absolute Arm 8335, 7 eixos, scanner RS5</li><li>Cabeçote RENISHAW PH10M</li><li>Scanner Peel 3D portátil</li><li>Software Poliworks 2019 IR4</li></ul></div></div></div><div class="panel-imgs reveal"><img src="https://www.injetaq.com.br/Images/ALadimtaq_011.jpg" alt="Controle Dimensional" class="wide" loading="lazy"><img src="https://www.injetaq.com.br/Images/ALadimtaq_021.jpg" alt="Controle Dimensional" loading="lazy"><img src="https://www.injetaq.com.br/Images/braco_tridmensional.png" alt="Controle Dimensional" loading="lazy"><img src="https://www.injetaq.com.br/Images/scanner.jpeg" alt="Controle Dimensional" loading="lazy"></div></div></div></section>
+<section id="clientes"><div class="inner"><div class="reveal"><div class="eyebrow">Parceiros</div><h2 class="sec-title">Clientes que confiam em nós</h2><p class="sec-body">Atendemos grandes montadoras e indústrias do Brasil e do mundo, com qualidade certificada e pontualidade na entrega.</p></div>
+<div class="logos-grid reveal"><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/01_FIAT.png" alt="FIAT" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/02_VW.png" alt="Volkswagen" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/03_Chevrolet.png" alt="GM Chevrolet" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/05_Honda.png" alt="Honda" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/06_Toyota.png" alt="Toyota" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/07_MercedesBenz.png" alt="Mercedes-Benz" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/08_Gestamp.png" alt="Gestamp" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/09-Movent_1.png" alt="Movent" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/10_Nakata_01.png" alt="Nakata" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/18_Maxion_1.png" alt="Maxion" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/19-PSA-Peugeot_1.jpeg" alt="PSA Peugeot Citroën" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/20-delga_1.png" alt="Grupo Delga" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/21-Nissan_1.png" alt="Nissan" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/15_Leonardi_1.png" alt="Leonardi" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/22-scania_1.png" alt="Scania" loading="lazy"></div><div class="logo-cell"><img src="https://www.injetaq.com.br/Images/23-embraer.png" alt="Embraer" loading="lazy"></div></div></div></section>
+<section id="compliance"><div class="inner"><div class="reveal"><div class="eyebrow">Governança</div><h2 class="sec-title">Compliance e Qualidade</h2><p class="sec-body">Direção e pessoas envolvidas em agregar valor ao negócio, com ética, segurança e perenidade no mercado.</p></div>
+<div class="comp-grid"><div class="comp-card reveal"><h3><span>🛡️</span> Nossa Missão</h3><p>Adotar práticas que melhorem a competitividade da empresa, impedindo condutas ilegais e antiéticas, com foco constante na produtividade e na satisfação de funcionários e clientes.</p><a href="https://www.injetaq.com.br/documents/codigo_de_conduta.pdf" class="link-doc" target="_blank" rel="noopener">Código de Conduta</a></div><div class="comp-card reveal"><h3><span>📋</span> Política da Qualidade</h3><p>Ser reconhecida como fornecedora de alta qualidade, melhorando continuamente produtos, processos e o sistema de gestão. Certificada na norma NBR ISO 9001:2015.</p><a href="https://www.injetaq.com.br/documents/certificado_iso.pdf" class="link-doc" target="_blank" rel="noopener">Ver certificado ISO</a></div><div class="comp-card reveal"><h3><span>🔒</span> Canal de Denúncias</h3><p>Canal para denunciar qualquer conduta irregular, contrária à ética ou à concorrência leal. Sigilo garantido pela LGPD (Lei nº 13.709/2018).</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdQrv59hjNt8KzEZtQkkX7tDJrcFunOr44SZzDbz66lPQNVJg/viewform?vc=0&c=0&w=1&flr=0&usp=mail_form_link" class="link-doc" target="_blank" rel="noopener">Registrar denúncia</a></div><div class="comp-card reveal"><h3><span>📁</span> Documentação</h3><p>Perfil da empresa, com capacidade produtiva, estrutura e serviços, e Política Integrada de qualidade, meio ambiente e segurança.</p><a href="https://www.injetaq.com.br/documents/perfil_injetaq_portugues.pdf" class="link-doc" target="_blank" rel="noopener">Perfil da Injetaq</a></div></div></div></section>
+<section id="contato"><div class="inner"><div class="contato-grid">
+<div class="reveal"><div class="eyebrow">Fale Conosco</div><h2 class="sec-title">Entre em<br>Contato</h2><p class="sec-body">Estamos prontos para atender sua demanda com qualidade e pontualidade. Converse com nossa equipe técnica.</p><div class="contato-data"><div class="c-item"><div class="c-icon">📍</div><div><div class="c-label">Endereço</div><div class="c-val">Rua Capistrano de Abreu, 306 – Jd. Fraternal<br>Diadema – SP · CEP 09940-470</div></div></div><div class="c-item"><div class="c-icon">📞</div><div><div class="c-label">Telefone</div><div class="c-val"><a href="tel:+551140705656">+55 11 4070-5656</a></div></div></div><div class="c-item"><div class="c-icon">✉️</div><div><div class="c-label">E-mail</div><div class="c-val"><a href="mailto:injetaq@injetaq.com.br">injetaq@injetaq.com.br</a></div></div></div></div></div>
+<div class="reveal"><div class="doc-btns"><a href="https://www.injetaq.com.br/documents/perfil_injetaq_portugues.pdf" class="doc-btn" target="_blank" rel="noopener">📄 Perfil da Injetaq (PDF) <span class="arr">↓</span></a><a href="https://www.injetaq.com.br/documents/certificado_iso.pdf" class="doc-btn" target="_blank" rel="noopener">🏅 Certificado NBR ISO 9001:2015 <span class="arr">↓</span></a><a href="https://www.injetaq.com.br/documents/Politica%20Integrada%20(Anexo%2001)%20Rev.08.pdf" class="doc-btn" target="_blank" rel="noopener">📋 Política Integrada <span class="arr">↓</span></a><a href="https://www.injetaq.com.br/documents/codigo_de_conduta.pdf" class="doc-btn" target="_blank" rel="noopener">🛡️ Código de Conduta <span class="arr">↓</span></a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdQrv59hjNt8KzEZtQkkX7tDJrcFunOr44SZzDbz66lPQNVJg/viewform?vc=0&c=0&w=1&flr=0&usp=mail_form_link" class="doc-btn" target="_blank" rel="noopener">🔒 Canal de Denúncias <span class="arr">→</span></a></div></div></div></div></section>
+<footer><div class="footer-logo">INJETAQ<span>.</span></div><p>© 2026 Injetaq Indústria e Comércio Ltda. Todos os direitos reservados.</p><a href="#hero" class="back-top" title="Voltar ao topo">↑</a></footer>
+<script>
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>o.observe(el));
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.tab-btn,.tab-panel').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');const p=document.getElementById(b.dataset.tab);p.classList.add('active');
+p.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'))}));
+const nav=document.getElementById('main-nav');
+addEventListener('scroll',()=>{nav.style.boxShadow=scrollY>60?'0 4px 20px rgba(20,40,75,.08)':'none'});
+const tg=document.getElementById('nav-toggle'),nl=document.getElementById('nav-links');
+tg.addEventListener('click',()=>{tg.classList.toggle('open');nl.classList.toggle('open')});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tg.classList.remove('open');nl.classList.remove('open')}));
+</script>
+</body>
+</html>
